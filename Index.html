@@ -1,0 +1,24 @@
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MamangRaja Barber</title>
+</head>
+<body>
+  <h2>MamangRaja Barber</h2>
+  <button onclick="ping()">Test Koneksi</button>
+
+  <pre id="out"></pre>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwhmNCHTMihd39VEZ7N1Yg3Y64YvWjl0ItZjuzDsQ-Pz1XnuDDT_XBTOtXC1A7_2jL6/exec";
+
+function ping() {
+  fetch(API + "?action=ping")
+    .then(r => r.json())
+    .then(d => {
+      document.getElementById("out").innerText = JSON.stringify(d, null, 2);
+    });
+}
+</script>
+</body>
+</html>
